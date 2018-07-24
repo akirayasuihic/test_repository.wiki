@@ -12,3 +12,14 @@ git push -f origin HEAD^:verification/rollback
 コミットを結合してrevert  
 git rebase -i [commitID]  
 git revert [commitID]
+
+バックアップブランチをとってからのコピー
+git pull origin verification/rollback
+git push origin verification/rollback_bak
+git push origin verification/rollback:verification/rollback_bak
+git reset [commitID]
+git push verification/rollback
+git push origin verification/rollback
+git push origin :verification/rollback
+git push origin verification/rollback
+git push origin :verification/rollback_bak
