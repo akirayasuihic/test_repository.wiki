@@ -8,3 +8,7 @@ git push -f origin HEAD^:verification/rollback
 リベースでコミットの排除を行う  
 git rebase -i [commitID]  
 git push -f origin HEAD^:verification/rollback
+
+コミットを結合してrevert
+git rebase -i [commitID] 
+git revert [commitID]
