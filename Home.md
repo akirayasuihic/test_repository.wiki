@@ -9,6 +9,6 @@ git push -f origin HEAD^:verification/rollback
 git rebase -i [commitID]  
 git push -f origin HEAD^:verification/rollback
 
-コミットを結合してrevert
-git rebase -i [commitID] 
+コミットを結合してrevert  
+git rebase -i [commitID]  
 git revert [commitID]
