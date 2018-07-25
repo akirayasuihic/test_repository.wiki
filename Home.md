@@ -4,6 +4,22 @@
 1. 現行developのバックアップを行う
 2. stagingブランチを元に巻き戻しdevelopブランチを作成する
 
+### 解決法  
+いったん退避ブランチを作り、巻き戻し前と後のdevelopブランチに関係がないことをプッシュしてからそれぞれのブランチをリネームして差し替える
+* stagingからstaging一時保存ブランチを用意する  
+git branch verification/staging_backup staging
+* staging一時保存ブランチをプッシュ  
+git push origin verification/staging_backup staging  
+* developから巻き戻しdevelopブランチにリネーム  
+git branch -m develop verification/develop_backup  
+* 巻き戻しブランチをプッシュ  
+git push origin verification/develop_backup  
+* staging一時保存ブランチをdevelopにリネーム
+git branch -m verification/staging_backup develop
+* developを強制プッシュ
+git push -f origin develop
+
+
 ### 実行したコマンド
 ブランチのバックアップの作成  
 git branch -m develop verification/develop_backup  
