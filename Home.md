@@ -9,7 +9,7 @@
 * stagingからstaging一時保存ブランチを用意する  
 git branch verification/staging_backup staging
 * staging一時保存ブランチをプッシュ  
-git push origin verification/staging_backup staging  
+git push origin verification/staging_backup  
 * developから巻き戻しdevelopブランチにリネーム  
 git branch -m develop verification/develop_backup  
 * 巻き戻しブランチをプッシュ  
